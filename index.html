@@ -3,15 +3,52 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>进化型政治制度 · 思想实验仪表盘</title>
+  <title>Project EPS · 进化型政治制度仪表盘 — Jonathan ZHU</title>
+  <meta name="description" content="Project EPS：进化型政治制度（Evolutionary Political System）思想实验交互式架构仪表盘。" />
+  <link rel="icon" type="image/svg+xml" href="https://jonathanzhuxh.github.io/assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
+      --background: #f8fafc;
+      --card: #ffffff;
+      --card-hi: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --card-border: #eef2f6;
+      --foreground: #0f172a;
+      --body: #334155;
+      --muted-foreground: #64748b;
+      --placeholder: #94a3b8;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --secondary: #f1f5f9;
+      --secondary-foreground: #334155;
+      --success: #059669;
+      --warning: #d97706;
+      --error: #dc2626;
+      --chart-1: #2563eb;
+      --chart-2: #0f766e;
+      --chart-3: #4f46e5;
+      --chart-4: #d97706;
+      --chart-5: #be185d;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.03);
+      --shadow-hover: 0 10px 26px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.04);
+      --font-display: 'Plus Jakarta Sans', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-sans: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+      color-scheme: light;
+    }
+    html.dark {
       --background: #0b0f17;
       --card: #121826;
+      --card-hi: #1a2335;
       --border: #243045;
+      --border-strong: #334155;
       --card-border: #1d2738;
       --foreground: #e6edf7;
+      --body: #cbd5e1;
       --muted-foreground: #94a3b8;
       --placeholder: #64748b;
       --primary: #60a5fa;
@@ -22,87 +59,131 @@
       --warning: #fbbf24;
       --error: #f87171;
       --chart-1: #60a5fa;
-      --chart-2: #34d399;
+      --chart-2: #2dd4bf;
       --chart-3: #a78bfa;
       --chart-4: #fbbf24;
       --chart-5: #f472b6;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2), 0 4px 12px rgba(0, 0, 0, 0.16);
+      --shadow-hover: 0 10px 26px rgba(0, 0, 0, 0.35), 0 2px 6px rgba(0, 0, 0, 0.2);
       color-scheme: dark;
     }
-    html.light {
-      --background: #f8fafc;
-      --card: #ffffff;
-      --border: #e2e8f0;
-      --card-border: #f1f5f9;
-      --foreground: #0f172a;
-      --muted-foreground: #475569;
-      --placeholder: #94a3b8;
-      --primary: #2563eb;
-      --primary-foreground: #ffffff;
-      --secondary: #f1f5f9;
-      --secondary-foreground: #334155;
-      --success: #059669;
-      --warning: #d97706;
-      --error: #dc2626;
-      --chart-1: #2563eb;
-      --chart-2: #059669;
-      --chart-3: #7c3aed;
-      --chart-4: #d97706;
-      --chart-5: #db2777;
-      color-scheme: light;
-    }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      font-family: var(--font-sans);
+      color: var(--body);
+      line-height: 1.7;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+    body::before {
+      content: '';
+      position: fixed; top: -18%; left: 10%;
+      width: 720px; height: 720px;
+      background: radial-gradient(ellipse, rgba(37, 99, 235, 0.048) 0%, transparent 65%);
+      pointer-events: none; z-index: 0;
+    }
+    body::after {
+      content: '';
+      position: fixed; bottom: 0; right: -10%;
+      width: 560px; height: 560px;
+      background: radial-gradient(ellipse, rgba(15, 118, 110, 0.04) 0%, transparent 65%);
+      pointer-events: none; z-index: 0;
+    }
+    .page-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 1080px;
+    }
+    h1, h2, h3 {
+      font-family: var(--font-display);
+      color: var(--foreground);
+      letter-spacing: -0.015em;
+    }
+    .eps-card {
+      box-shadow: var(--shadow-sm);
+      border-radius: 14px;
+    }
+    .pill-btn {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      box-shadow: var(--shadow-sm);
+      transition: color 0.2s, border-color 0.2s, background 0.2s;
+    }
+    html.dark .pill-btn {
+      background: rgba(18, 24, 38, 0.85);
+    }
+    .pill-btn:hover {
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .tab-btn {
+      font-family: var(--font-display);
     }
     .tab-btn[aria-selected="true"] {
       color: var(--primary);
       border-bottom-color: var(--primary);
+      font-weight: 600;
     }
     .pole-node {
-      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
     }
     .pole-node:hover {
-      transform: translateY(-1px);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
     }
     .scrollbar-thin::-webkit-scrollbar {
       height: 5px;
       width: 5px;
     }
     .scrollbar-thin::-webkit-scrollbar-thumb {
-      background: var(--border);
+      background: var(--border-strong);
       border-radius: 9999px;
     }
   </style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-5 space-y-5 min-w-0">
+  <div class="page-shell mx-auto px-5 sm:px-8 py-8 sm:py-12 space-y-6 min-w-0">
 
-    <!-- Header -->
-    <header class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-4 border-b border-[var(--border)]">
-      <div class="space-y-1 min-w-0">
-        <div class="flex flex-wrap items-center gap-2">
-          <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">
-            思维实验模型
-          </span>
-          <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium text-[var(--primary)] border border-[var(--primary)]/30 bg-[var(--primary)]/10">
-            白皮书 v2.0
-          </span>
-          <span class="text-xs text-[var(--muted-foreground)]">基于《进化型政治制度白皮书》与《思想起源》</span>
-        </div>
-        <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-[var(--foreground)]">
-          进化型政治制度 · 架构仪表盘
-        </h1>
-        <p class="text-xs sm:text-sm text-[var(--muted-foreground)] max-w-3xl">
-          以「对抗制度增熵」为第一性原理，在传统功能分权之上叠加角色维度分权与双轨合法性，并将自我更新机制写入宪法的理论模型可视化。
-        </p>
-      </div>
-      <div class="flex items-center gap-2 shrink-0">
-        <button id="btn-disclaimer" type="button" class="text-xs px-3 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:border-[var(--primary)]/50 transition-colors cursor-pointer">
+    <!-- Top Editorial Nav -->
+    <div class="flex flex-wrap items-center justify-between gap-3 text-xs">
+      <a href="https://jonathanzhuxh.github.io/" class="inline-flex items-center gap-1.5 text-[var(--muted-foreground)] hover:text-[var(--primary)] transition-colors font-medium">
+        <span>←</span>
+        <span>Jonathan ZHU</span>
+      </a>
+      <div class="flex items-center gap-2">
+        <a href="https://github.com/jonathanzhuxh/project_eps" target="_blank" rel="noopener" class="pill-btn px-3.5 py-1.5 text-[var(--muted-foreground)] cursor-pointer">
+          GitHub 源码与原文
+        </a>
+        <button id="btn-disclaimer" type="button" class="pill-btn px-3.5 py-1.5 text-[var(--muted-foreground)] cursor-pointer">
           思想实验声明
         </button>
-        <button id="btn-theme" type="button" class="text-xs px-3 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:border-[var(--primary)]/50 transition-colors cursor-pointer">
-          浅色模式
+        <button id="btn-theme" type="button" class="pill-btn px-3.5 py-1.5 text-[var(--muted-foreground)] cursor-pointer">
+          深色模式
         </button>
       </div>
+    </div>
+
+    <!-- Header -->
+    <header class="pb-6 border-b border-[var(--border)] space-y-2.5">
+      <div class="flex flex-wrap items-center gap-2.5">
+        <span class="text-xs font-semibold tracking-[0.14em] uppercase text-[var(--primary)]" style="font-family: var(--font-display)">
+          PROJECT EPS · THOUGHT EXPERIMENT
+        </span>
+        <span class="h-px flex-1 min-w-[24px] bg-[var(--border)] hidden sm:block"></span>
+        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium text-[var(--chart-2)] bg-[var(--card)] border border-[var(--border)]">
+          白皮书 v2.0
+        </span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--foreground)]">
+        进化型政治制度 · 架构仪表盘
+      </h1>
+      <p class="text-sm text-[var(--muted-foreground)] max-w-3xl leading-relaxed">
+        以「对抗制度增熵」为第一性原理，在传统功能分权之上叠加角色维度分权与双轨合法性，并将自我更新机制写入宪法的理论模型可视化。
+      </p>
     </header>
 
     <!-- Disclaimer Modal/Collapsible Banner -->
@@ -144,22 +225,22 @@
     <section id="tab-arch" class="tab-panel space-y-5">
       <!-- KPI Row -->
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-        <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-3.5">
+        <div class="eps-card bg-[var(--card)] border border-[var(--border)] p-3.5">
           <div class="text-xs text-[var(--muted-foreground)]">分权结构</div>
           <div class="mt-1 text-lg sm:text-xl font-bold font-mono text-[var(--foreground)]">2 × 4 维度</div>
           <div class="mt-0.5 text-xs text-[var(--muted-foreground)]">4角色 × 4功能双轨制衡</div>
         </div>
-        <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-3.5">
+        <div class="eps-card bg-[var(--card)] border border-[var(--border)] p-3.5">
           <div class="text-xs text-[var(--muted-foreground)]">公职门槛阶梯</div>
           <div class="mt-1 text-lg sm:text-xl font-bold font-mono text-[var(--foreground)]">4 类公职</div>
           <div class="mt-0.5 text-xs text-[var(--muted-foreground)]">全员背调 + 3年离职冷却</div>
         </div>
-        <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-3.5">
+        <div class="eps-card bg-[var(--card)] border border-[var(--border)] p-3.5">
           <div class="text-xs text-[var(--muted-foreground)]">宪法系统状态</div>
           <div class="mt-1 text-lg sm:text-xl font-bold font-mono text-[var(--foreground)]">5 种状态</div>
           <div class="mt-0.5 text-xs text-[var(--muted-foreground)]">含保护只读、刷新与年度进化</div>
         </div>
-        <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-3.5">
+        <div class="eps-card bg-[var(--card)] border border-[var(--border)] p-3.5">
           <div class="text-xs text-[var(--muted-foreground)]">监督极确认门槛</div>
           <div class="mt-1 text-lg sm:text-xl font-bold font-mono text-[var(--primary)]">3/5 超多数</div>
           <div class="mt-0.5 text-xs text-[var(--muted-foreground)]">三方提名 + 9年交错不连任</div>
@@ -169,7 +250,7 @@
       <!-- Interactive Four-Pole Architecture + Inspector -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
         <!-- Left: Visual Topology -->
-        <div class="lg:col-span-7 rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-4">
+        <div class="lg:col-span-7 eps-card bg-[var(--card)] border border-[var(--border)] p-4 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 class="text-sm sm:text-base font-semibold">两重四权分立拓扑图</h2>
@@ -275,13 +356,13 @@
         </div>
 
         <!-- Right: Pole Detail Inspector -->
-        <div id="pole-inspector" class="lg:col-span-5 rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-4">
+        <div id="pole-inspector" class="lg:col-span-5 eps-card bg-[var(--card)] border border-[var(--border)] p-4 space-y-4">
           <!-- Populated by JS -->
         </div>
       </div>
 
       <!-- Institutional Organ Explorer -->
-      <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-4">
+      <div class="eps-card bg-[var(--card)] border border-[var(--border)] p-4 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h2 class="text-sm sm:text-base font-semibold">机构详细构成浏览</h2>
@@ -300,7 +381,7 @@
     <!-- TAB 2: AXIOMS & ORIGINS -->
     <section id="tab-axioms" class="tab-panel hidden space-y-5">
       <!-- Axioms to Corollaries Interactive -->
-      <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-4">
+      <div class="eps-card bg-[var(--card)] border border-[var(--border)] p-4 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
             <h2 class="text-sm sm:text-base font-semibold">三大基本公理 → 七大公理推论</h2>
@@ -329,7 +410,7 @@
       </div>
 
       <!-- Historical Lineage -->
-      <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-4">
+      <div class="eps-card bg-[var(--card)] border border-[var(--border)] p-4 space-y-4">
         <div>
           <h2 class="text-sm sm:text-base font-semibold">思想谱系：从五权宪法到结构性防御</h2>
           <p class="text-xs text-[var(--muted-foreground)]">整理自《思想起源》：制度硬件自 1958 年法国第五共和国以来近七十年未有版本级更新，本构想是对孙文五权与德国基本法的接续与结构补完</p>
@@ -379,7 +460,7 @@
       </div>
 
       <!-- Four Classic Tensions -->
-      <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3">
+      <div class="eps-card bg-[var(--card)] border border-[var(--border)] p-4 space-y-3">
         <div>
           <h2 class="text-sm sm:text-base font-semibold">结构性消解：对四大经典政治张力的制度回应</h2>
           <p class="text-xs text-[var(--muted-foreground)]">不是依赖道德自律，而是通过改变激励与权限归属重新界定张力</p>
@@ -433,7 +514,7 @@
       </div>
 
       <!-- Common Constraints Strip -->
-      <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-3.5 flex flex-wrap items-center justify-between gap-3 text-xs">
+      <div class="eps-card bg-[var(--card)] border border-[var(--border)] p-3.5 flex flex-wrap items-center justify-between gap-3 text-xs">
         <div class="flex items-center gap-2">
           <span class="font-semibold text-[var(--foreground)]">四类共同约束：</span>
           <span class="text-[var(--muted-foreground)]">① 全员通过监察院背景调查（结果公示，不通过事由法定列举）</span>
@@ -442,7 +523,7 @@
       </div>
 
       <!-- Interactive 18-Year Staggered Term Simulator -->
-      <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-4">
+      <div class="eps-card bg-[var(--card)] border border-[var(--border)] p-4 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h2 class="text-sm sm:text-base font-semibold">18 年任期交错周期模拟器</h2>
@@ -476,7 +557,7 @@
     <!-- TAB 4: CONSTITUTION & STATE MACHINE -->
     <section id="tab-states" class="tab-panel hidden space-y-5">
       <!-- Interactive State Machine -->
-      <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-4">
+      <div class="eps-card bg-[var(--card)] border border-[var(--border)] p-4 space-y-4">
         <div>
           <h2 class="text-sm sm:text-base font-semibold">宪法系统状态机（均属慎重修改条文）</h2>
           <p class="text-xs text-[var(--muted-foreground)]">切换不同系统状态，查看触发条件、启动背书链条、期限上限与退出机制</p>
@@ -493,7 +574,7 @@
 
       <!-- Constitutional Tiers + Five Basic Protocols -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-        <div class="lg:col-span-5 rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3">
+        <div class="lg:col-span-5 eps-card bg-[var(--card)] border border-[var(--border)] p-4 space-y-3">
           <h2 class="text-sm sm:text-base font-semibold">宪法典三级条文与修宪门槛</h2>
           <div class="space-y-2.5 text-xs">
             <div class="rounded-lg bg-[var(--background)] border-l-4 border-[var(--error)] border border-[var(--border)] p-3 space-y-1">
@@ -520,7 +601,7 @@
           </div>
         </div>
 
-        <div class="lg:col-span-7 rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3">
+        <div class="lg:col-span-7 eps-card bg-[var(--card)] border border-[var(--border)] p-4 space-y-3">
           <h2 class="text-sm sm:text-base font-semibold">五大基本协议（慎重修改条文）</h2>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
             <div class="rounded-lg bg-[var(--background)] border border-[var(--border)] p-3 space-y-1">
@@ -551,7 +632,7 @@
     <!-- TAB 5: PROCEDURES & VOTE SIMULATOR -->
     <section id="tab-procedures" class="tab-panel hidden space-y-5">
       <!-- Interactive 3-Party Nomination Vote Simulator -->
-      <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-4">
+      <div class="eps-card bg-[var(--card)] border border-[var(--border)] p-4 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
             <h2 class="text-sm sm:text-base font-semibold">三方提名与两轮决选模拟器（第三类监督极官员）</h2>
@@ -598,7 +679,7 @@
       </div>
 
       <!-- Core Procedure Stepper -->
-      <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-4">
+      <div class="eps-card bg-[var(--card)] border border-[var(--border)] p-4 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
             <h2 class="text-sm sm:text-base font-semibold">核心程序链条浏览器</h2>
@@ -614,7 +695,7 @@
       </div>
 
       <!-- Compact 11 Procedures Summary Table -->
-      <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3">
+      <div class="eps-card bg-[var(--card)] border border-[var(--border)] p-4 space-y-3">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <h2 class="text-sm sm:text-base font-semibold">制度程序总览（11 项）</h2>
           <input id="proc-search" type="text" placeholder="搜索程序、组织主体或结果..." class="text-xs px-3 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] w-full sm:w-64" />
@@ -639,7 +720,7 @@
 
     <!-- TAB 6: REVISIONS v2.0 -->
     <section id="tab-revisions" class="tab-panel hidden space-y-4">
-      <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3">
+      <div class="eps-card bg-[var(--card)] border border-[var(--border)] p-4 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 class="text-sm sm:text-base font-semibold">白皮书第二版（v2.0）修订溯源记录</h2>
@@ -655,6 +736,15 @@
       </div>
     </section>
 
+
+    <!-- Footer -->
+    <footer class="mt-10 pt-5 border-t border-[var(--border)] flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
+      <div>Project EPS · 进化型政治制度思想实验模型（白皮书 v2.0 &amp; 思想起源）</div>
+      <div class="flex items-center gap-4">
+        <a href="https://github.com/jonathanzhuxh/project_eps/tree/main/docs" target="_blank" rel="noopener" class="hover:text-[var(--primary)] transition-colors">阅读原始文档</a>
+        <a href="https://jonathanzhuxh.github.io/" class="hover:text-[var(--primary)] transition-colors">返回 Jonathan ZHU 主页 →</a>
+      </div>
+    </footer>
   </div>
 
   <script>
@@ -1174,7 +1264,7 @@
 
     // ===== TAB 3: OFFICIALS & TIMELINE =====
     document.getElementById('official-cards').innerHTML = OFFICIALS.map(o => `
-      <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 flex flex-col justify-between space-y-3 text-xs">
+      <div class="eps-card bg-[var(--card)] border border-[var(--border)] p-4 flex flex-col justify-between space-y-3 text-xs">
         <div class="space-y-2">
           <div class="flex items-center justify-between">
             <span class="font-mono font-semibold px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--border)]" style="color:${o.color}">${o.tier}</span>
@@ -1451,17 +1541,17 @@
     }
     renderRevisions();
 
-    // ===== STANDALONE THEME TOGGLE =====
+    // ===== STANDALONE THEME TOGGLE (Light default to match jonathanzhuxh.github.io) =====
     const btnTheme = document.getElementById('btn-theme');
-    const savedTheme = localStorage.getItem('eg-theme');
-    if (savedTheme === 'light') {
-      document.documentElement.classList.add('light');
-      btnTheme.textContent = '深色模式';
+    const savedTheme = localStorage.getItem('eps-theme');
+    if (savedTheme === 'dark') {
+      document.documentElement.classList.add('dark');
+      btnTheme.textContent = '浅色模式';
     }
     btnTheme.addEventListener('click', () => {
-      const isLight = document.documentElement.classList.toggle('light');
-      localStorage.setItem('eg-theme', isLight ? 'light' : 'dark');
-      btnTheme.textContent = isLight ? '深色模式' : '浅色模式';
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('eps-theme', isDark ? 'dark' : 'light');
+      btnTheme.textContent = isDark ? '浅色模式' : '深色模式';
     });
   </script>
 </body>

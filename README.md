@@ -1,8 +1,8 @@
-# 进化型政治制度 · 思想实验仪表盘
+# Project EPS · 进化型政治制度思想实验仪表盘
 
-基于《进化型政治制度白皮书（v2.0）》与《思想起源》构建的交互式架构可视化仪表盘。
+基于《进化型政治制度白皮书（v2.0）》与《思想起源》构建的交互式架构可视化仪表盘，视觉主题与 [Jonathan ZHU 个人主页](https://jonathanzhuxh.github.io/) 保持一致。
 
-> **在线预览（GitHub Pages）：** https://jonathanzhuxh.github.io/evolutionary-governance-dashboard/
+> **在线预览（GitHub Pages）：** https://jonathanzhuxh.github.io/project_eps/
 
 ## 项目简介
 
