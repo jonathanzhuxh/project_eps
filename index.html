@@ -1,0 +1,1468 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>进化型政治制度 · 思想实验仪表盘</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #0b0f17;
+      --card: #121826;
+      --border: #243045;
+      --card-border: #1d2738;
+      --foreground: #e6edf7;
+      --muted-foreground: #94a3b8;
+      --placeholder: #64748b;
+      --primary: #60a5fa;
+      --primary-foreground: #0b0f17;
+      --secondary: #1e293b;
+      --secondary-foreground: #cbd5e1;
+      --success: #34d399;
+      --warning: #fbbf24;
+      --error: #f87171;
+      --chart-1: #60a5fa;
+      --chart-2: #34d399;
+      --chart-3: #a78bfa;
+      --chart-4: #fbbf24;
+      --chart-5: #f472b6;
+      color-scheme: dark;
+    }
+    html.light {
+      --background: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --card-border: #f1f5f9;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --placeholder: #94a3b8;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --secondary: #f1f5f9;
+      --secondary-foreground: #334155;
+      --success: #059669;
+      --warning: #d97706;
+      --error: #dc2626;
+      --chart-1: #2563eb;
+      --chart-2: #059669;
+      --chart-3: #7c3aed;
+      --chart-4: #d97706;
+      --chart-5: #db2777;
+      color-scheme: light;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+    .tab-btn[aria-selected="true"] {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+    .pole-node {
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .pole-node:hover {
+      transform: translateY(-1px);
+    }
+    .scrollbar-thin::-webkit-scrollbar {
+      height: 5px;
+      width: 5px;
+    }
+    .scrollbar-thin::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-5 space-y-5 min-w-0">
+
+    <!-- Header -->
+    <header class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-4 border-b border-[var(--border)]">
+      <div class="space-y-1 min-w-0">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">
+            思维实验模型
+          </span>
+          <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium text-[var(--primary)] border border-[var(--primary)]/30 bg-[var(--primary)]/10">
+            白皮书 v2.0
+          </span>
+          <span class="text-xs text-[var(--muted-foreground)]">基于《进化型政治制度白皮书》与《思想起源》</span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-[var(--foreground)]">
+          进化型政治制度 · 架构仪表盘
+        </h1>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)] max-w-3xl">
+          以「对抗制度增熵」为第一性原理，在传统功能分权之上叠加角色维度分权与双轨合法性，并将自我更新机制写入宪法的理论模型可视化。
+        </p>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="btn-disclaimer" type="button" class="text-xs px-3 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:border-[var(--primary)]/50 transition-colors cursor-pointer">
+          思想实验声明
+        </button>
+        <button id="btn-theme" type="button" class="text-xs px-3 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:border-[var(--primary)]/50 transition-colors cursor-pointer">
+          浅色模式
+        </button>
+      </div>
+    </header>
+
+    <!-- Disclaimer Modal/Collapsible Banner -->
+    <div id="disclaimer-box" class="hidden rounded-xl bg-[var(--card)] border border-[var(--warning)]/40 p-4 text-xs sm:text-sm space-y-1.5">
+      <div class="flex items-center justify-between gap-2">
+        <span class="font-semibold text-[var(--warning)]">实验边界说明（摘自《思想起源》）</span>
+        <button id="close-disclaimer" type="button" class="text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">收起</button>
+      </div>
+      <p class="text-[var(--muted-foreground)] leading-relaxed">
+        本模型为纯逻辑推演的思想实验，既非政治纲领也非现实改革方案。其目的是检验：若将「权力具自我扩张倾向」「监督者亦需被监督」「稳定秩序依赖独立反馈」视为公理，一个逻辑尽可能自洽的制度结构会呈现何种形态。本文仅讨论“若该制度存在将如何运作”，不讨论现实转化路径。
+      </p>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <nav class="border-b border-[var(--border)] overflow-x-auto scrollbar-thin" role="tablist" aria-label="仪表盘视图">
+      <div class="flex items-center gap-1 whitespace-nowrap min-w-max">
+        <button role="tab" aria-selected="true" data-tab="arch" class="tab-btn px-3.5 py-2.5 text-xs sm:text-sm font-medium border-b-2 border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors cursor-pointer">
+          全景架构与制衡
+        </button>
+        <button role="tab" aria-selected="false" data-tab="axioms" class="tab-btn px-3.5 py-2.5 text-xs sm:text-sm font-medium border-b-2 border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors cursor-pointer">
+          公理与思想谱系
+        </button>
+        <button role="tab" aria-selected="false" data-tab="officials" class="tab-btn px-3.5 py-2.5 text-xs sm:text-sm font-medium border-b-2 border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors cursor-pointer">
+          公职阶梯与任期周期
+        </button>
+        <button role="tab" aria-selected="false" data-tab="states" class="tab-btn px-3.5 py-2.5 text-xs sm:text-sm font-medium border-b-2 border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors cursor-pointer">
+          宪法典与系统状态机
+        </button>
+        <button role="tab" aria-selected="false" data-tab="procedures" class="tab-btn px-3.5 py-2.5 text-xs sm:text-sm font-medium border-b-2 border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors cursor-pointer">
+          关键程序与投票推演
+        </button>
+        <button role="tab" aria-selected="false" data-tab="revisions" class="tab-btn px-3.5 py-2.5 text-xs sm:text-sm font-medium border-b-2 border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors cursor-pointer">
+          v2.0 修订溯源
+        </button>
+      </div>
+    </nav>
+
+    <!-- TAB 1: ARCHITECTURE -->
+    <section id="tab-arch" class="tab-panel space-y-5">
+      <!-- KPI Row -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-3.5">
+          <div class="text-xs text-[var(--muted-foreground)]">分权结构</div>
+          <div class="mt-1 text-lg sm:text-xl font-bold font-mono text-[var(--foreground)]">2 × 4 维度</div>
+          <div class="mt-0.5 text-xs text-[var(--muted-foreground)]">4角色 × 4功能双轨制衡</div>
+        </div>
+        <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-3.5">
+          <div class="text-xs text-[var(--muted-foreground)]">公职门槛阶梯</div>
+          <div class="mt-1 text-lg sm:text-xl font-bold font-mono text-[var(--foreground)]">4 类公职</div>
+          <div class="mt-0.5 text-xs text-[var(--muted-foreground)]">全员背调 + 3年离职冷却</div>
+        </div>
+        <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-3.5">
+          <div class="text-xs text-[var(--muted-foreground)]">宪法系统状态</div>
+          <div class="mt-1 text-lg sm:text-xl font-bold font-mono text-[var(--foreground)]">5 种状态</div>
+          <div class="mt-0.5 text-xs text-[var(--muted-foreground)]">含保护只读、刷新与年度进化</div>
+        </div>
+        <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-3.5">
+          <div class="text-xs text-[var(--muted-foreground)]">监督极确认门槛</div>
+          <div class="mt-1 text-lg sm:text-xl font-bold font-mono text-[var(--primary)]">3/5 超多数</div>
+          <div class="mt-0.5 text-xs text-[var(--muted-foreground)]">三方提名 + 9年交错不连任</div>
+        </div>
+      </div>
+
+      <!-- Interactive Four-Pole Architecture + Inspector -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+        <!-- Left: Visual Topology -->
+        <div class="lg:col-span-7 rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm sm:text-base font-semibold">两重四权分立拓扑图</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">点击任意角色极查看极内制衡、跨极制衡与权限边界</p>
+            </div>
+            <span class="text-xs px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--muted-foreground)]">单一民主授权入口</span>
+          </div>
+
+          <!-- Interactive Grid Topology -->
+          <div class="space-y-3">
+            <!-- Authorizer (Top) -->
+            <button type="button" data-pole="authorizer" class="pole-node w-full text-left rounded-xl p-3.5 border-2 border-[var(--chart-2)]/60 bg-[var(--background)] cursor-pointer">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full" style="background: var(--chart-2)"></span>
+                  <span class="font-semibold text-sm">授权者 · 公民（第四极）</span>
+                </div>
+                <span class="text-xs font-mono px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)]">天赋人权 · 不可撤销</span>
+              </div>
+              <p class="mt-1.5 text-xs text-[var(--muted-foreground)]">
+                唯一民主授权源头：选前宪政常识确认 → 选举授权执行极、公投 3/5 复决宪法、申诉触发监察调查、向年度修宪会议提交动议。
+              </p>
+            </button>
+
+            <!-- Flow Arrow Down -->
+            <div class="flex items-center justify-center gap-4 text-xs text-[var(--muted-foreground)] py-0.5">
+              <span>↓ 选举授权 &amp; 日常申诉</span>
+              <span class="text-[var(--border)]">|</span>
+              <span>↕ 全民公投复决 (3/5)</span>
+            </div>
+
+            <!-- Middle Row: Executive Pole vs Supervision Pole -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <!-- Executive Pole -->
+              <button type="button" data-pole="executive" class="pole-node text-left rounded-xl p-3.5 border-2 border-[var(--chart-1)] bg-[var(--background)] cursor-pointer">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full" style="background: var(--chart-1)"></span>
+                    <span class="font-semibold text-sm">执行极</span>
+                  </div>
+                  <span class="text-xs font-mono text-[var(--muted-foreground)]">第二类公职</span>
+                </div>
+                <div class="mt-2 grid grid-cols-2 gap-2 text-xs">
+                  <div class="rounded-lg p-2 bg-[var(--card)] border border-[var(--border)]">
+                    <div class="font-medium">立法院</div>
+                    <div class="text-[var(--muted-foreground)] mt-0.5">立法·预算批准·确认</div>
+                  </div>
+                  <div class="rounded-lg p-2 bg-[var(--card)] border border-[var(--border)]">
+                    <div class="font-medium">行政院</div>
+                    <div class="text-[var(--muted-foreground)] mt-0.5">行政·预算编制·执行</div>
+                  </div>
+                </div>
+                <p class="mt-2 text-xs text-[var(--muted-foreground)]">
+                  授权统一、一荣俱荣；建设性不信任投票；行政院无权解散立法院。
+                </p>
+              </button>
+
+              <!-- Supervision Pole -->
+              <button type="button" data-pole="supervision" class="pole-node text-left rounded-xl p-3.5 border-2 border-[var(--border)] bg-[var(--background)] cursor-pointer">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full" style="background: var(--chart-3)"></span>
+                    <span class="font-semibold text-sm">监督极</span>
+                  </div>
+                  <span class="text-xs font-mono text-[var(--muted-foreground)]">第三类公职</span>
+                </div>
+                <div class="mt-2 grid grid-cols-2 gap-2 text-xs">
+                  <div class="rounded-lg p-2 bg-[var(--card)] border border-[var(--border)]">
+                    <div class="font-medium">司法院</div>
+                    <div class="text-[var(--muted-foreground)] mt-0.5">审判·违宪审查·修宪</div>
+                  </div>
+                  <div class="rounded-lg p-2 bg-[var(--card)] border border-[var(--border)]">
+                    <div class="font-medium">监察院</div>
+                    <div class="text-[var(--muted-foreground)] mt-0.5">考选·背调·审计·调查</div>
+                  </div>
+                </div>
+                <p class="mt-2 text-xs text-[var(--muted-foreground)]">
+                  双轨合法性（专业考试 + 3/5确认）；只能说不，不能替代执行；预算独立。
+                </p>
+              </button>
+            </div>
+
+            <!-- Cross-Pole Legend -->
+            <div class="rounded-lg bg-[var(--background)] border border-[var(--border)] px-3 py-2 text-xs flex flex-wrap items-center justify-between gap-2 text-[var(--muted-foreground)]">
+              <span>⇄ <strong class="text-[var(--foreground)]">执行极 → 监督极：</strong>三方提名 + 3/5确认 + 监察委员会监督</span>
+              <span>⇄ <strong class="text-[var(--foreground)]">监督极 → 执行极：</strong>考选管辖 + 年度审计 + 违宪审查 + 弹劾链</span>
+            </div>
+
+            <!-- Mediator (Bottom) -->
+            <button type="button" data-pole="mediator" class="pole-node w-full text-left rounded-xl p-3.5 border-2 border-[var(--border)] bg-[var(--background)] cursor-pointer">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full" style="background: var(--chart-4)"></span>
+                  <span class="font-semibold text-sm">调和者 · 总统</span>
+                </div>
+                <span class="text-xs font-mono px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)]">第四类 · 6年不连任</span>
+              </div>
+              <p class="mt-1.5 text-xs text-[var(--muted-foreground)]">
+                须通过司法/监察专业考试 + 中央与地方立法机构联席选举（地方席位过半）；虚位元首，无主动行动权，游离于两极之外作合法性缓冲。
+              </p>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: Pole Detail Inspector -->
+        <div id="pole-inspector" class="lg:col-span-5 rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-4">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Institutional Organ Explorer -->
+      <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-sm sm:text-base font-semibold">机构详细构成浏览</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">查看四院、总统与公民的内部机构配置及产生方式</p>
+          </div>
+          <div id="organ-pills" class="flex flex-wrap gap-1.5">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+        <div id="organ-detail" class="grid grid-cols-1 md:grid-cols-12 gap-4">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: AXIOMS & ORIGINS -->
+    <section id="tab-axioms" class="tab-panel hidden space-y-5">
+      <!-- Axioms to Corollaries Interactive -->
+      <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm sm:text-base font-semibold">三大基本公理 → 七大公理推论</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">点击上方公理，高亮其直接推导出的推论与对应制度机制</p>
+          </div>
+          <button id="reset-axiom" type="button" class="text-xs px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer self-start sm:self-auto">
+            显示全部
+          </button>
+        </div>
+
+        <div id="axioms-grid" class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <!-- Populated by JS -->
+        </div>
+
+        <div id="corollaries-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Known Boundary -->
+        <div class="rounded-lg bg-[var(--background)] border border-[var(--border)] p-3.5 text-xs space-y-1">
+          <div class="font-semibold text-[var(--foreground)]">已知边界（明示的价值预设）</div>
+          <p class="text-[var(--muted-foreground)] leading-relaxed">
+            本系统有意识地将主张以强制手段颠覆基本原则的政治立场排除在外。它不宣称“价值中立”，而是将人类从极权主义与制度性暴力中积累的共识明示为不可推翻的前提；同时本系统保护的不是某一组答案的永恒正确，而是让答案保持可被质疑与修正的条件本身。
+          </p>
+        </div>
+      </div>
+
+      <!-- Historical Lineage -->
+      <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-4">
+        <div>
+          <h2 class="text-sm sm:text-base font-semibold">思想谱系：从五权宪法到结构性防御</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">整理自《思想起源》：制度硬件自 1958 年法国第五共和国以来近七十年未有版本级更新，本构想是对孙文五权与德国基本法的接续与结构补完</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <div class="rounded-xl bg-[var(--background)] border border-[var(--border)] p-3.5 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-mono font-semibold text-[var(--primary)]">1923</span>
+              <span class="text-[var(--muted-foreground)]">理论起点</span>
+            </div>
+            <div class="font-semibold text-sm">孙文 · 五权宪法</div>
+            <p class="text-[var(--muted-foreground)] leading-relaxed">
+              在比较政治学尚未成形的时代，超前识别出西方三权的缺口：公权力需要独立的「事前资格筛选（考试）」与「事后独立监督（监察）」。
+            </p>
+          </div>
+          <div class="rounded-xl bg-[var(--background)] border border-[var(--border)] p-3.5 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-mono font-semibold text-[var(--warning)]">实践诊断</span>
+              <span class="text-[var(--muted-foreground)]">退化原因</span>
+            </div>
+            <div class="font-semibold text-sm">台湾五权实践的教训</div>
+            <p class="text-[var(--muted-foreground)] leading-relaxed">
+              监察与考试两院因缺乏「独立合法性来源」「实质执行工具」「对等制度分量」，在权力博弈中自然萎缩并退化为准三权格局。
+            </p>
+          </div>
+          <div class="rounded-xl bg-[var(--background)] border border-[var(--border)] p-3.5 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-mono font-semibold text-[var(--chart-2)]">1949 / 1958</span>
+              <span class="text-[var(--muted-foreground)]">防御范式</span>
+            </div>
+            <div class="font-semibold text-sm">议会共和与防御性民主</div>
+            <p class="text-[var(--muted-foreground)] leading-relaxed">
+              德国基本法以「单一民主授权入口 + 建设性不信任 + 永久条款 + 政党违宪」建立规则级免疫系统；总统制/半总统制则因双民意源头存在独裁后门。
+            </p>
+          </div>
+          <div class="rounded-xl bg-[var(--background)] border border-[var(--primary)]/50 p-3.5 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-mono font-semibold text-[var(--primary)]">本构想</span>
+              <span class="text-[var(--primary)]">结构性防御</span>
+            </div>
+            <div class="font-semibold text-sm">考试并入监察 + 双轨合法性</div>
+            <p class="text-[var(--muted-foreground)] leading-relaxed">
+              考试（事前）与监察（事中/事后）功能同构，合并形成全生命周期监管；配合三方提名超多数确认与法定年度进化，从“免疫系统”升级为“免疫 + 物理屏障”。
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Four Classic Tensions -->
+      <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3">
+        <div>
+          <h2 class="text-sm sm:text-base font-semibold">结构性消解：对四大经典政治张力的制度回应</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">不是依赖道德自律，而是通过改变激励与权限归属重新界定张力</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+          <div class="rounded-xl bg-[var(--background)] border border-[var(--border)] p-3.5 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="font-semibold text-sm">1. 革命与改革</span>
+              <span class="px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--border)] text-[var(--chart-2)]">进化状态法定化</span>
+            </div>
+            <p class="text-[var(--muted-foreground)] leading-relaxed">
+              年度修宪审查是强制性制度义务，任何主体可提案且修宪会议不得否决。通过宪法保障合法变革通道永远畅通，从结构上移除“无路可改”这一革命正当性的核心论据。
+            </p>
+          </div>
+          <div class="rounded-xl bg-[var(--background)] border border-[var(--border)] p-3.5 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="font-semibold text-sm">2. 政治极化</span>
+              <span class="px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--border)] text-[var(--chart-3)]">剥离政党组织权</span>
+            </div>
+            <p class="text-[var(--muted-foreground)] leading-relaxed">
+              将候选人资格审查、背调、资金监管、选举组织与政党登记统一移交独立监察院，使政党退化为纯粹的政策与意识形态载体，大幅削减政党作为利益实体自我强化的极化燃料。
+            </p>
+          </div>
+          <div class="rounded-xl bg-[var(--background)] border border-[var(--border)] p-3.5 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="font-semibold text-sm">3. 政党的有无</span>
+              <span class="px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--border)] text-[var(--chart-1)]">承认存在 · 剥夺支配</span>
+            </div>
+            <p class="text-[var(--muted-foreground)] leading-relaxed">
+              回应华盛顿与麦迪逊的未解忧虑：不靠沉默消灭政党，而是承认其合法性但剥离其全部组织工具并实施全生命周期管辖——有表达空间，无扩张通道。
+            </p>
+          </div>
+          <div class="rounded-xl bg-[var(--background)] border border-[var(--border)] p-3.5 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="font-semibold text-sm">4. 平民与精英</span>
+              <span class="px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--border)] text-[var(--chart-4)]">反向筛选机制</span>
+            </div>
+            <p class="text-[var(--muted-foreground)] leading-relaxed">
+              承认张力无法彻底消除，但将其从「权贵垄断」重新界定为「能力验证」：专业考试与公民投票确认均为排除不适格者的反向筛选，而非正向遴选精英。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: OFFICIALS & STAGGERED CYCLES -->
+    <section id="tab-officials" class="tab-panel hidden space-y-5">
+      <!-- 4 Classes Matrix -->
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-3" id="official-cards">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Common Constraints Strip -->
+      <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-3.5 flex flex-wrap items-center justify-between gap-3 text-xs">
+        <div class="flex items-center gap-2">
+          <span class="font-semibold text-[var(--foreground)]">四类共同约束：</span>
+          <span class="text-[var(--muted-foreground)]">① 全员通过监察院背景调查（结果公示，不通过事由法定列举）</span>
+        </div>
+        <span class="text-[var(--muted-foreground)]">② 离职后 3 年内不得在任职期间直接监管的私营机构任职</span>
+      </div>
+
+      <!-- Interactive 18-Year Staggered Term Simulator -->
+      <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-sm sm:text-base font-semibold">18 年任期交错周期模拟器</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">拖动选择任一立法院届次（4年一届），观察该届期内监督极的更新节点数量，验证为何单届政治力量无法系统性收编监督极</p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <label for="term-slider" class="text-xs text-[var(--muted-foreground)]">选择立法院届次：</label>
+            <select id="term-slider" class="text-xs rounded-lg bg-[var(--background)] border border-[var(--border)] px-2.5 py-1.5 text-[var(--foreground)] cursor-pointer">
+              <option value="1">第 1 届（第 1–4 年）</option>
+              <option value="2">第 2 届（第 5–8 年）</option>
+              <option value="3">第 3 届（第 9–12 年）</option>
+              <option value="4">第 4 届（第 13–16 年）</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Timeline Table / Gantt -->
+        <div class="overflow-x-auto scrollbar-thin">
+          <div id="timeline-chart" class="min-w-[680px] space-y-2">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Dynamic Analysis Box -->
+        <div id="timeline-analysis" class="rounded-lg bg-[var(--background)] border border-[var(--border)] p-3.5 text-xs space-y-1">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: CONSTITUTION & STATE MACHINE -->
+    <section id="tab-states" class="tab-panel hidden space-y-5">
+      <!-- Interactive State Machine -->
+      <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-4">
+        <div>
+          <h2 class="text-sm sm:text-base font-semibold">宪法系统状态机（均属慎重修改条文）</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">切换不同系统状态，查看触发条件、启动背书链条、期限上限与退出机制</p>
+        </div>
+
+        <div id="state-pills" class="flex flex-wrap gap-2">
+          <!-- Populated by JS -->
+        </div>
+
+        <div id="state-detail" class="rounded-xl bg-[var(--background)] border border-[var(--border)] p-4 space-y-4">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Constitutional Tiers + Five Basic Protocols -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div class="lg:col-span-5 rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3">
+          <h2 class="text-sm sm:text-base font-semibold">宪法典三级条文与修宪门槛</h2>
+          <div class="space-y-2.5 text-xs">
+            <div class="rounded-lg bg-[var(--background)] border-l-4 border-[var(--error)] border border-[var(--border)] p-3 space-y-1">
+              <div class="flex items-center justify-between font-semibold">
+                <span>不可修改条文</span>
+                <span class="font-mono text-[var(--error)]">永久锁定</span>
+              </div>
+              <p class="text-[var(--muted-foreground)]">基本价值与人的尊严相关条文，不得通过任何修宪程序废除。</p>
+            </div>
+            <div class="rounded-lg bg-[var(--background)] border-l-4 border-[var(--warning)] border border-[var(--border)] p-3 space-y-1">
+              <div class="flex items-center justify-between font-semibold">
+                <span>慎重修改条文</span>
+                <span class="font-mono text-[var(--warning)]">立法院 2/3 + 公投 3/5</span>
+              </div>
+              <p class="text-[var(--muted-foreground)]">适用于系统状态、权力结构、五大基本协议及总统联席选举地方席位比例。</p>
+            </div>
+            <div class="rounded-lg bg-[var(--background)] border-l-4 border-[var(--chart-2)] border border-[var(--border)] p-3 space-y-1">
+              <div class="flex items-center justify-between font-semibold">
+                <span>普通修改条文</span>
+                <span class="font-mono text-[var(--chart-2)]">立法院 2/3 多数</span>
+              </div>
+              <p class="text-[var(--muted-foreground)]">适用于机构组织、竞选开支上限、报考执业年限与程序细节相关条文。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3">
+          <h2 class="text-sm sm:text-base font-semibold">五大基本协议（慎重修改条文）</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+            <div class="rounded-lg bg-[var(--background)] border border-[var(--border)] p-3 space-y-1">
+              <div class="font-semibold text-[var(--foreground)]">1. 政治中立协议</div>
+              <p class="text-[var(--muted-foreground)]">约束总统、两院监督极与常任公务员非党派化；违规经调查与宪法法庭确认后立即停职，严重者终生禁任。</p>
+            </div>
+            <div class="rounded-lg bg-[var(--background)] border border-[var(--border)] p-3 space-y-1">
+              <div class="font-semibold text-[var(--foreground)]">2. 议事规则协议</div>
+              <p class="text-[var(--muted-foreground)]">议题、时间、名单提前公示；记录与表决公开留档；隐秘表决或违规中断时，监察院可要求重开。</p>
+            </div>
+            <div class="rounded-lg bg-[var(--background)] border border-[var(--border)] p-3 space-y-1">
+              <div class="font-semibold text-[var(--foreground)]">3. 数据透明协议</div>
+              <p class="text-[var(--muted-foreground)]">决策、预算流向、考核与听证完整公开并开放接口；修改须审计部授权留痕；造假或隐藏视为违宪。</p>
+            </div>
+            <div class="rounded-lg bg-[var(--background)] border border-[var(--border)] p-3 space-y-1">
+              <div class="font-semibold text-[var(--foreground)]">4. 节点协同协议</div>
+              <p class="text-[var(--muted-foreground)]">定义四院与总统的质询、协调、审查与提名标准接口；节点权限冲突由司法院行政法庭仲裁。</p>
+            </div>
+            <div class="sm:col-span-2 rounded-lg bg-[var(--background)] border border-[var(--border)] p-3 space-y-1">
+              <div class="font-semibold text-[var(--foreground)]">5. 考试声明协议</div>
+              <p class="text-[var(--muted-foreground)]">第二类签署公开宪法声明，第三/四类通过专业资格考试，全员背调，公民选前完成投票确认；所有门槛均为反向筛选。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: PROCEDURES & VOTE SIMULATOR -->
+    <section id="tab-procedures" class="tab-panel hidden space-y-5">
+      <!-- Interactive 3-Party Nomination Vote Simulator -->
+      <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm sm:text-base font-semibold">三方提名与两轮决选模拟器（第三类监督极官员）</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">调整立法院对三位候选人的同意率（各自独立计票），查看第一轮 3/5 门槛、第二轮淘汰决选及流产重提泄压机制</p>
+          </div>
+          <span class="text-xs font-mono px-2.5 py-1 rounded bg-[var(--background)] border border-[var(--border)] text-[var(--primary)]">确认门槛：60% (3/5)</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+          <div class="lg:col-span-7 space-y-3 text-xs">
+            <div class="space-y-1">
+              <div class="flex justify-between">
+                <label for="vote-a" class="font-medium">候选人 A（执政联盟提名）</label>
+                <span id="val-a" class="font-mono font-semibold">54%</span>
+              </div>
+              <input id="vote-a" type="range" min="0" max="100" value="54" class="w-full accent-[var(--chart-1)] cursor-pointer" />
+            </div>
+            <div class="space-y-1">
+              <div class="flex justify-between">
+                <label for="vote-b" class="font-medium">候选人 B（在野联盟提名）</label>
+                <span id="val-b" class="font-mono font-semibold">41%</span>
+              </div>
+              <input id="vote-b" type="range" min="0" max="100" value="41" class="w-full accent-[var(--chart-2)] cursor-pointer" />
+            </div>
+            <div class="space-y-1">
+              <div class="flex justify-between">
+                <label for="vote-c" class="font-medium">候选人 C（离任同类长官团联合提名）</label>
+                <span id="val-c" class="font-mono font-semibold">62%</span>
+              </div>
+              <input id="vote-c" type="range" min="0" max="100" value="62" class="w-full accent-[var(--chart-3)] cursor-pointer" />
+            </div>
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <label class="inline-flex items-center gap-1.5 text-[var(--muted-foreground)] cursor-pointer">
+                <input id="chk-supercoalition" type="checkbox" class="accent-[var(--primary)]" />
+                <span>极端情形：执政联盟席位 &gt; 3/4（离任长官团名额增至 2 位）</span>
+              </label>
+            </div>
+          </div>
+
+          <div id="vote-result" class="lg:col-span-5 rounded-xl bg-[var(--background)] border border-[var(--border)] p-3.5 text-xs space-y-2">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Core Procedure Stepper -->
+      <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm sm:text-base font-semibold">核心程序链条浏览器</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">选择关键制度程序，查看各环节组织主体、时间窗口与制衡节点</p>
+          </div>
+          <div id="proc-pills" class="flex flex-wrap gap-1.5">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+        <div id="proc-steps" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Compact 11 Procedures Summary Table -->
+      <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <h2 class="text-sm sm:text-base font-semibold">制度程序总览（11 项）</h2>
+          <input id="proc-search" type="text" placeholder="搜索程序、组织主体或结果..." class="text-xs px-3 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] w-full sm:w-64" />
+        </div>
+        <div class="overflow-x-auto scrollbar-thin">
+          <table class="w-full text-left text-xs border-collapse min-w-[600px]">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                <th class="py-2 pr-3 font-medium">程序</th>
+                <th class="py-2 pr-3 font-medium">组织主体</th>
+                <th class="py-2 pr-3 font-medium">进入资格</th>
+                <th class="py-2 font-medium">产生结果</th>
+              </tr>
+            </thead>
+            <tbody id="proc-table-body" class="divide-y divide-[var(--card-border)]">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 6: REVISIONS v2.0 -->
+    <section id="tab-revisions" class="tab-panel hidden space-y-4">
+      <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm sm:text-base font-semibold">白皮书第二版（v2.0）修订溯源记录</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">依「进化状态」的溯源要求，记录针对第一版结构漏洞与边界条件的 9 项核心补强</p>
+          </div>
+          <div id="rev-filters" class="flex flex-wrap gap-1.5 text-xs">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+        <div id="rev-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    // ===== DATA =====
+    const POLES = {
+      executive: {
+        name: '执行极（立法院 + 行政院）',
+        badge: '第二类 · 民选官员',
+        color: 'var(--chart-1)',
+        legitimacy: '公民选举直接授权立法院，行政院由立法院多数授权产生；两者共享同一民意来源，一荣俱荣，一损俱损。',
+        coreFn: '制定并执行公共政策、编制与批准国家预算。',
+        internalChecks: [
+          '总理由立法院多数推选，副总理及各部部长须逐一经立法院确认（不得打包）。',
+          '立法院对行政院常规质询全程直播，两院监督极常务成员列席旁听。',
+          '立法院副主席由在野联盟推选，委员会主委由执政与在野平均分配。',
+          '建设性不信任投票：推翻行政院必须在同一动议中确认新总理人选。',
+          '行政院无权单独解散立法院；提前大选须经监察院提请与司法院裁决。'
+        ],
+        crossChecks: [
+          '选举组织、选区划分、背调与资金监管归监察院，选区划分须经宪法法庭审查。',
+          '行政院受监察院年度审计，结果公示；政党活动受政党与政治行动部监管。',
+          '立法院法律受司法院违宪审查；弹劾须走「监察调查 → 司法审判 → 总统执行」全链条。'
+        ],
+        forbidden: '不得介入选区划分与选举组织；行政院不得绕过预算批准或单方面解散立法院。'
+      },
+      supervision: {
+        name: '监督极（司法院 + 监察院）',
+        badge: '第三类 · 任命官员',
+        color: 'var(--chart-3)',
+        legitimacy: '双轨合法性：专业资格考试提供独立专业基础 + 三方提名与立法院 3/5 超多数确认提供民主连接。',
+        coreFn: '全生命周期约束执行者与政治组织；只能说不，不能替代执行。',
+        internalChecks: [
+          '调查权归监察院，审判权归司法院，任何一方无法单独完成监督或弹劾全程。',
+          '监察院的选区划分与专业资格考试公正性，均由司法院宪法法庭独立监督。',
+          '两院预算均独立于行政院之外，防止执行极通过财政干预监督极运作。'
+        ],
+        crossChecks: [
+          '所有长官经三方提名（执政、在野、离任长官团）+ 立法院 3/5 确认，任期 9 年不连任且交错更新。',
+          '立法院监察委员会（执政在野均分）对监察院实施外部监督；涉监察院常务成员调查自动转入联合调查旁路。',
+          '涉司法院长官弹劾或保护状态裁决，由临时抽签组建的特别宪政法庭（9人中7票）裁决，消除自我裁决盲点。'
+        ],
+        forbidden: '不得替代执行极施政；不得参与政党活动、公开政治表态或接受政治捐赠。'
+      },
+      mediator: {
+        name: '调和者（总统）',
+        badge: '第四类 · 唯一职位',
+        color: 'var(--chart-4)',
+        legitimacy: '须通过监督极专业资格考试（司法或监察二选一）+ 中央与地方立法机构联席选举（地方席位过半）。',
+        coreFn: '国家元首、三军统帅、第一公民；居中调和，作为执行极与监督极之间的合法性缓冲。',
+        internalChecks: [
+          '候选资格横跨监督极（专业考试）与执行极（立法机构联席选举）两侧。',
+          '联席选举中地方立法机构席位须占总席位过半，防止中央立法机构单独主导。',
+          '任期 6 年，不得连任，提名时年龄不超过 65 岁。'
+        ],
+        crossChecks: [
+          '形式性任命官员、宣布紧急/战争状态、大赦或赦免均须严格依程序与建议执行，无自由裁量权。',
+          '出缺继任顺位：立法院主席 → 监察院总监 → 司法院总裁（行政院总理不在顺位内，防首脑兼任元首）。'
+        ],
+        forbidden: '无任何可主动发起的实质行动权；严守政治中立。'
+      },
+      authorizer: {
+        name: '授权者（公民）',
+        badge: '天赋人权 · 第四极',
+        color: 'var(--chart-2)',
+        legitimacy: '天赋人权；公民是系统中唯一立场不可被系统本身撤销的主体。',
+        coreFn: '通过选举持续授权执行极、公投行使宪法级复决权、日常申诉触发正式调查。',
+        internalChecks: [
+          '每次选举或公投前须完成一次开源、极低门槛的宪政常识确认测试（窗口期≥45日，可无限次重考）。',
+          '测试目的为“确保授权有意义”，而非筛选精英；题库更新须经立法院监察委员会审查与公众征询。'
+        ],
+        crossChecks: [
+          '慎重修改宪法条文须经立法院 2/3 通过后，再获全民公投 3/5 多数方可生效。',
+          '公民可直接向司法院年度修宪会议提交修宪动议（修宪会议不得否决），亦可联署触发全民公投。',
+          '公民申诉可直接触发监察院调查，监察院负有回应义务；涉监察院高官的申诉可直接提交立法院监察委员会。'
+        ],
+        forbidden: '任何公权力机构不得撤销公民基本立场，也不得以题库更新提高门槛或引导政治倾向。'
+      }
+    };
+
+    const ORGANS = [
+      {
+        id: 'exec',
+        name: '行政院',
+        head: '行政院总理（政府首脑）',
+        meta: '常务会议：总理、副总理、秘书长、各部部长、第二部长 · 第二类民选官员（常任雇员/军警检为第一类）',
+        summary: '最高行政与预算编制机构，向立法院负责。不具备解散立法院权，也不掌管公务员考选、选举、反贪与公共媒体。',
+        units: [
+          '行政院本部（秘书长、政策委员会）', '财政与金融管理部（国库/央行/监管）', '外交与国际合作部（含对外情报）',
+          '国防部（含军情/国防动员/民防）', '法务部（检察/监狱/重案/对内情报）', '内政与公共安全部（警察/消防/土地登记）',
+          '经济产业与贸易部', '教育与人力资源部', '科学技术与创新部', '交通与基础设施部（含能源/住房规划）',
+          '环境与自然资源部', '国民健康与福利部', '文化与传媒部（仅非公营传媒监管）'
+        ]
+      },
+      {
+        id: 'leg',
+        name: '立法院',
+        head: '立法院主席（执政） & 副主席（在野）',
+        meta: '一院制议会 · 小选区两票联立制（政党门槛 5%，名单仅复活选区落选者）· 第二类民选官员',
+        summary: '最高立法、预算批准与人事确认机构。质询全程直播且两院监督极列席；无独立弹劾终结权与选区划分权。',
+        units: [
+          '立法院本部（秘书长管理）', '预算委员会（审议行政院预算）', '宪法委员会（审议修宪案与提交动议）',
+          '监察委员会（监督监察院，执政/在野席位均分）',
+          '议案委员会第一组（对接行政院 6 个专业委员会）', '议案委员会第二组（公职人员监督 / 公民权利）'
+        ]
+      },
+      {
+        id: 'jud',
+        name: '司法院',
+        head: '司法院总裁（兼任宪法法庭庭长）',
+        meta: '宪法法庭共 13 票（12 名大法官 + 总裁）· 每 3 年届满 4 位大法官 · 第三类任命官员（预算独立）',
+        summary: '最高审判、违宪审查与弹劾审判机构；每年主动召开修宪会议整理各方动议，但不具备否决动议的权力。',
+        units: [
+          '司法院本部（秘书长管理）', '宪法法庭（违宪审查 / 高官弹劾终审 / 政党违宪终审）',
+          '民事终审法庭', '刑事终审法庭', '商事终审法庭', '知识产权终审法庭',
+          '军事终审法庭', '行政终审法庭（含节点权限仲裁）', '监察终审法庭（普通公职弹劾与选举/背调诉讼）'
+        ]
+      },
+      {
+        id: 'ctrl',
+        name: '监察院',
+        head: '监察院总监',
+        meta: '总监于系统周期第 3 年届满 · 第三类任命官员（预算独立，受监察委员会与宪法法庭双重监督）',
+        summary: '融合原“考试权”与“监察权”，实施事前考选背调、事中审计透明、事后调查弹劾的全生命周期监管，但不掌审判权。',
+        units: [
+          '监察院本部（秘书长、政策委员会）', '公民事务部（申诉、公民教育、投票资格题库）',
+          '公共信息部（公共媒体与信息公示管理）', '考试选举部（考选、选区、背调、选举与公投组织）',
+          '铨叙与审计部（年度绩效考核、政府年度审计、培训）', '政党与政治行动部（政党登记、资金监管与竞选备案）',
+          '政治调查部（公职犯罪调查、启动政党违宪审查）'
+        ]
+      },
+      {
+        id: 'pres',
+        name: '总统',
+        head: '国家元首 · 三军统帅 · 第一公民',
+        meta: '第四类唯一公职 · 任期 6 年不连任 · 提名≤65岁 · 须持司法或监察资格证书',
+        summary: '虚位元首，严守政治中立，无任何可主动发起的实质权力，严格依程序与建议执行任命、紧急/战争宣告与赦免。',
+        units: [
+          '对内对外代表国家，接受他国国书', '依选举与确认程序形式性任命高级官员',
+          '依总理提议 + 监察院总监背书宣布紧急/战争状态', '依建议宣布大赦或个人赦免',
+          '继任顺位：立法院主席 → 监察院总监 → 司法院总裁（总理除外）'
+        ]
+      }
+    ];
+
+    const AXIOMS = [
+      {
+        id: 'a1',
+        title: '公理一：增熵定律',
+        desc: '任何复杂政治系统均具有自发增熵倾向，随时间自然趋向权力集中、信息失真、组织僵化与适应力下降。',
+        corollaries: ['c1', 'c2', 'c3', 'c7'],
+        mechanisms: '任期上限、分权架构、年度进化状态'
+      },
+      {
+        id: 'a2',
+        title: '公理二：反馈定律',
+        desc: '缺乏独立且有效反馈机制的系统，其增熵速度将持续加快，并最终失去自我修正能力。',
+        corollaries: ['c3', 'c4', 'c5', 'c7'],
+        mechanisms: '公民申诉直通、数据透明协议、竞选备案制、质询直播'
+      },
+      {
+        id: 'a3',
+        title: '公理三：降熵机制自增熵定律',
+        desc: '任何用于监督、制衡或降熵的机制本身亦无法避免增熵，因此不存在永恒正确或不可监督的制度。',
+        corollaries: ['c5', 'c6', 'c7'],
+        mechanisms: '监察委员会外部监督、联合调查旁路、特别宪政法庭、任期交错'
+      }
+    ];
+
+    const COROLLARIES = [
+      { id: 'c1', code: '推论一', title: '权力正当性来自权利保护', text: '个体天然拥有存在与选择权；一切权力的正当性仅源于维护个体权利，而非自身存在。' },
+      { id: 'c2', code: '推论二', title: '权力行使必须具有门槛', text: '权利享有无需证明，权力对个体的限制或强制必须承担举证责任与入职门槛。' },
+      { id: 'c3', code: '推论三', title: '决策必然产生误差', text: '任何个人、组织或制度均无法掌握全部信息，必然产生判断、执行与认知误差。' },
+      { id: 'c4', code: '推论四', title: '误差须通过反馈修正', text: '长期稳定的系统必须具备持续发现并修正错误的能力，否则误差将持续累积。' },
+      { id: 'c5', code: '推论五', title: '反馈必须具结构独立性', text: '若反馈渠道受被反馈者控制，系统将丧失纠错能力；须确保无法封闭独立反馈源。' },
+      { id: 'c6', code: '推论六', title: '权力越大监督越严', text: '不受监督的权力必然失控；权力规模与所需承受的监督、制衡及门槛成正比。' },
+      { id: 'c7', code: '推论七', title: '自由法治民主是系统结果', text: '言论自由保障反馈、法治保障稳定、民主保障更替、公平保障合法性、文明保障非暴力解决。' }
+    ];
+
+    const OFFICIALS = [
+      {
+        tier: '第一类',
+        name: '公务员',
+        color: 'var(--chart-2)',
+        scope: '四院常任雇员、军人、警察、检察官',
+        threshold: '监察院公务员考试（通用+专业+实务面试）+ 背景调查',
+        term: '常任文官，与现行公务员制度一致，不随政治周期更替',
+        neutrality: '必须严格中立（违规停职，重者终生禁任）',
+        note: '保障国家行政连续性与专业执行稳定。'
+      },
+      {
+        tier: '第二类',
+        name: '民选官员',
+        color: 'var(--chart-1)',
+        scope: '立法院议员、行政院总理及内阁、立法院主副主席',
+        threshold: '宪法基本原则公开声明 + 背景调查 + 公开面试 + 选举/逐一确认',
+        term: '4 年一届 · 累计不超过 16 年 · 75 岁退休上限',
+        neutrality: '不要求中立（政治立场是其民意合法性的一部分）',
+        note: '内阁成员不限于议员；须完成任职前财产基准申报。'
+      },
+      {
+        tier: '第三类',
+        name: '任命官员',
+        color: 'var(--chart-3)',
+        scope: '司法院总裁/副总裁/大法官/庭长；监察院总监/副总监/各部部长',
+        threshold: '高级专业资格考试（司法15年/监察12年经验，证效10年）+ 背调 + 三方提名 + 立法院 3/5 确认',
+        term: '9 年 · 不得连任 · 提名时 ≤ 65 岁',
+        neutrality: '必须严格中立（违规停职，重者终生禁任）',
+        note: '双轨合法性核心载体；首届冷启动采用执政/在野两方提名简单多数确认。'
+      },
+      {
+        tier: '第四类',
+        name: '总统',
+        color: 'var(--chart-4)',
+        scope: '总统（全国唯一第四类公职人员）',
+        threshold: '司法或监察专业资格考试（二选一）+ 背调 + 公开面试 + 中央与地方立法机构联席选举（地方过半）',
+        term: '6 年 · 不得连任 · 提名时 ≤ 65 岁',
+        neutrality: '必须严格中立（虚位元首，无主动行动权）',
+        note: '逐轮淘汰得票最少者直至过半当选；自行宣告就职以示直接来自全体立法代表授权。'
+      }
+    ];
+
+    const SYSTEM_STATES = [
+      {
+        id: 'normal',
+        name: '常规运行',
+        tag: '基准态',
+        color: 'var(--chart-2)',
+        trigger: '宪政系统正常运转，各极依节点协同协议与数据透明协议履行日常职能。',
+        chain: '公民持续选举授权 → 执行极施政与立法 → 监督极事前考选、事中审计、事后弹劾与违宪审查 → 总统形式性调和。',
+        duration: '持续运行，同时每年例行触发「进化状态」修宪审查。',
+        effect: '四院各司其职；所有会议、预算、表决与财产申报遵循公开透明原则。',
+        exit: '当遭遇重大灾害、战争、严重违宪或立法僵局时，依法定程序切换至对应异常状态。'
+      },
+      {
+        id: 'emergency',
+        name: '紧急状态',
+        tag: '灾害 / 突发瘫痪',
+        color: 'var(--warning)',
+        trigger: '重大灾害、瘟疫、基础设施瘫痪等客观紧急情形。',
+        chain: '行政院总理提议 → 监察院总监背书 → 总统宣布 → 立法院 24 小时内立法追认。',
+        duration: '单次不超过 90 日；续期须提前 15 日由立法院投票确认，且司法院无异议。',
+        effect: '可临时调整行政程序与预算分配，但不得影响宪政系统正常运行；所有临时命令必须留档。',
+        exit: '期满自动解除或提前终止；期满后所有临时命令须经监察院审计与立法院复核确认。'
+      },
+      {
+        id: 'war',
+        name: '战争状态',
+        tag: '国家安全极限态',
+        color: 'var(--error)',
+        trigger: '国家进入战争的客观情形。',
+        chain: '行政院总理提议 → 监察院总监背书 → 总统宣布 → 立法院 24 小时内立法追认。',
+        duration: '无固定时间限制，随战争客观状态存续。',
+        effect: '总理可组建最高统帅部；宪政系统可在四院共同同意下实施临时管制，但仍不得违反宪法典基本原则。',
+        exit: '战争状态结束，依提议与背书程序由总统宣布退出。'
+      },
+      {
+        id: 'protection',
+        name: '保护状态',
+        tag: '宪政只读冻结态',
+        color: 'var(--chart-5)',
+        trigger: '任何中央或地方机构出现严重违宪行为。',
+        chain: '提请：监察院总监 / 立法院过半 / 总理（对象为监察院时由立法院监察委员会提请） → 裁决：宪法法庭 13 票中 3/4（≥10票）通过；对象为司法院时由「特别宪政法庭」9 人中 7 票通过。',
+        duration: '单次不超过 180 日；续期须同门槛再次表决，最多续期 2 次；每 30 日须向立法院与公众发布监督报告。',
+        effect: '涉事机构权力立即冻结，核心职能由裁决法庭监督执行；宪政系统进入「只读模式」，重大政治行为须执行方与裁决法庭双重确认。',
+        exit: '期满未续期自动解除；或经裁决法庭确认已完成全部整改 / 责任长官已弹劾去职且继任完成。'
+      },
+      {
+        id: 'refresh',
+        name: '刷新状态',
+        tag: '反僵局重启态',
+        color: 'var(--chart-1)',
+        trigger: '执政党/联盟在立法院失去过半席位，且预算案或行政院正式标注的关键议案连续 90 日未获通过。',
+        chain: '僵局成立后 10 日内监察院总监须提请（逾期构成失职，立法院监察委员会可径行提请） → 宪法法庭 14 日内裁决。',
+        duration: '裁决启动后 60 天内组织全国大选完成系统刷新。',
+        effect: '行政院自动转为看守政府，行为受限，无法借机单方面扩权或解散议会。',
+        exit: '全国选举完成、新一届立法院成立并完成组阁后恢复常规运行。'
+      },
+      {
+        id: 'evolution',
+        name: '进化状态',
+        tag: '年度自我更新',
+        color: 'var(--primary)',
+        trigger: '每年由司法院宪法法庭主动召开年度修宪会议，法定周期性触发。',
+        chain: '公民 / 行政院 / 立法院 / 监察院提交动议 → 修宪会议仅负责整理（不得否决） → 立法院辩论并以 2/3 表决 → 慎重条文再经全民公投 3/5。',
+        duration: '年度周期性运行；所有历史版本永久留档并保留旧版溯源记录。',
+        effect: '将制度迭代写入宪法本身，作为对抗「公理一：制度增熵」的制度化免疫与进化工具。',
+        exit: '年度方案表决/公投落定并归档溯源后进入下一年度周期。'
+      }
+    ];
+
+    const PROCEDURES_FLOW = {
+      impeachment: {
+        name: '弹劾与利益回避联合调查',
+        steps: [
+          { title: '1. 多元启动', org: '立法院 / 行政院 / 公民申诉', desc: '任一主体均可发起弹劾动议或通过公民申诉触发调查；涉监察院高官的申诉须 5 个工作日内转交或直交立法院监察委员会。' },
+          { title: '2. 独立调查（含回避旁路）', org: '监察院政治调查部 / 监察委员会', desc: '常规案件由政治调查部查证；若对象为监察院常务会议成员，自动转入立法院监察委员会主持的联合调查（独立调证、不受审批约束）。' },
+          { title: '3. 独立审判（含特别法庭）', org: '司法院 / 特别宪政法庭', desc: '普通公职交监察法庭，高官交宪法法庭；若对象为司法院长官，由临时抽签组建的特别宪政法庭（9人）裁决，消除自我裁决盲点。' },
+          { title: '4. 形式性执行', org: '总统', desc: '总统严格依据终审判决结果执行免职或处分，无裁量权。任何单一机构均无法单独走完弹劾全程。' }
+        ]
+      },
+      election: {
+        name: '立法院选举与组阁',
+        steps: [
+          { title: '1. 背调与声明（选前90→50日）', org: '监察院考试选举部', desc: '90日前报名，60日前公示背调结果（不通过事由法定列举，可诉至监察法庭14日内判决），50日前公开签署宪法基本原则声明。' },
+          { title: '2. 备案竞选与公开面试', org: '政党与政治行动部 / 考试选举部', desc: '竞选期≥45日，集会广告实行形式备案+支出上限+两周收支公示；选前20日内举行全程直播的公开面试（政见+各党团实务问答）。' },
+          { title: '3. 两票联立计票', org: '考试选举部 + 观察员', desc: '选民完成选前常识确认后投票；小选区单一选区两票联立制，政党门槛5%，名单仅复活选区落选者；计票72小时内公示。' },
+          { title: '4. 逐一确认组阁', org: '立法院 + 总统', desc: '多数联盟推选总理（5日背调+声明+总统任命）；内阁成员须经立法院逐一投票确认，不得打包；不信任案须附带替代总理人选。' }
+        ]
+      },
+      president: {
+        name: '总统资格审查与联席选举',
+        steps: [
+          { title: '1. 专业门槛前置', org: '监察院考试选举部', desc: '须持有有效司法院高级法官或监察院专业资格证书（二选一），年龄≤65岁；选前90日申请，60日前公示背调。' },
+          { title: '2. 就职承诺公示', org: '候选人 / 考试选举部', desc: '选前50日前公开发表维护宪法与政治中立承诺声明，存档公示；公告后不得增补，选前14日内可自愿退选。' },
+          { title: '3. 地方参与公开面试', org: '考试选举部 + 地方代表', desc: '联席会议前14日内举行直播公开面试，实务问答由各地方立法机构代表轮流提问，并设候选人互相回应环节。' },
+          { title: '4. 联席逐轮淘汰选举', org: '中央+地方立法机构联席会议', desc: '地方立法席位须占过半（写入慎重条文）；无记名投票，不得委托；无人过半则逐轮淘汰最低票者直至过半当选，自行宣告就职。' }
+        ]
+      },
+      referendum: {
+        name: '公民投票确认与全民公投',
+        steps: [
+          { title: '1. 触发与联署核验', org: '立法院 / 公民联署', desc: '立法院2/3通过慎重修宪条文自动触发；或公民联署提交名册，监察院30日内核验有效性。' },
+          { title: '2. 措辞中立性审查', org: '司法院宪法法庭', desc: '宪法法庭14日内审查公投题目措辞，确保准确无误导；无权否决公投动议本身，仅可要求修改表述。' },
+          { title: '3. 公投说明与资格确认', org: '公民事务部 / 考试选举部', desc: '选前60日开放≥45日投票资格确认窗口（开源客观题，可无限次重考）；公投前20日发布含正反论点与财政评估的说明书。' },
+          { title: '4. 30日投票与 3/5 复决', org: '考试选举部 + 观察员', desc: '公投窗口≥30日，72小时内公示；慎重修宪须达全体投票公民 3/5 多数生效；未通过则进入法定冷却期。' }
+        ]
+      }
+    };
+
+    const PROC_TABLE = [
+      ['公务员考试', '监察院考试选举部', '年满18岁公民，背景调查通过', '第一类公职人员录用'],
+      ['立法院议员选举', '监察院考试选举部', '背景调查通过 + 宪法声明签署', '第二类立法院议员'],
+      ['行政院组阁', '立法院多数授权', '背景调查通过 + 宪法声明 + 立法院逐一确认', '第二类行政院内阁'],
+      ['立法院主席副主席推选', '立法院', '背景调查通过', '第二类立法院主副主席'],
+      ['司法院高级法官资格考试', '监察院考试选举部', '法律背景 + 规定执业年限（默认15年）', '第三类进入提名资格库'],
+      ['监察院专业资格考试', '监察院考试选举部（司法院监督）', '相关专业背景 + 规定工作年限（默认12年）', '第三类进入提名资格库'],
+      ['三方提名与立法院确认', '监察院考试选举部 + 立法院', '持有效资格证书 + 背景调查通过', '第三类任命官员'],
+      ['总统资格审查', '监察院考试选举部', '持有效资格证书 + ≤65岁 + 背调通过', '进入联席选举候选名单'],
+      ['总统联席选举', '监察院考试选举部', '通过候选资格审查', '第四类总统'],
+      ['公民投票资格确认', '监察院公民事务部 + 考试选举部', '全体公民（每次选举/公投独立触发）', '本次选举/公投投票资格'],
+      ['全民公投', '监察院考试选举部', '具本次公投投票资格的公民', '慎重修改条文生效与否']
+    ];
+
+    const REVISIONS = [
+      { id: 1, cat: '防收编与防僵局', title: '第三类确认门槛提至 3/5 并设泄压阀', desc: '确认门槛由过半提高为全体议员五分之三（两轮均适用）；新增流产重提机制（原人选不得重提，最多两次，第三次降为过半），兼顾防收编与防永久僵局。' },
+      { id: 2, cat: '利益回避', title: '监察院高官利益回避联合调查程序', desc: '针对监察院常务会议成员的调查自动转由立法院监察委员会主持，赋予其独立调证与传唤权，并为公民申诉设立 5 日转交与直交旁路。' },
+      { id: 3, cat: '利益回避', title: '增设临时抽签「特别宪政法庭」', desc: '针对司法院总裁、副总裁及大法官的弹劾审判，以及针对司法院的保护状态裁决（9人中7票），改由特别宪政法庭承担，消除宪法法庭自我裁决的结构盲点。' },
+      { id: 4, cat: '权利与救济', title: '背景调查不通过事由法定化', desc: '不通过事由严格以宪法典列举为限（含四类终身犯罪事由），删除模糊的「政治关联」表述；开放事实认定与标准适用两类诉讼（14日判决）及合宪性上诉。' },
+      { id: 5, cat: '权利与救济', title: '竞选集会与广告由禁止改为备案制', desc: '公开集会与广告投放改为事前形式备案 + 支出上限管理，不得以内容为由拒备，内容违规事后追责，确保与「公理五（不得封闭独立反馈）」保持一致。' },
+      { id: 6, cat: '防收编与防僵局', title: '执政/在野联盟客观界定与大联合缺省规则', desc: '以联合执政协议与总理同意票客观界定联盟；明确在野提名顺位；当执政联盟超 3/4 席位时离任长官团提名增至 2 位，全员入阁时由长官团代行在野提名权。' },
+      { id: 7, cat: '程序严密性', title: '刷新状态与保护状态参数补强', desc: '刷新状态明确 90 日僵局标准、10 日提请义务与逾期旁路、14 日裁决；保护状态补全提请主体、180 日×2 次续期上限、退出条件与 30 日监督报告义务。' },
+      { id: 8, cat: '程序严密性', title: '任期交错表述校准', desc: '修正第一版「单届政府最多影响一轮更新」与 4 年/3 年周期参数不符的表述，如实明确单届最多经历两个更新节点，并以 3/5 确认门槛作为主防线。' },
+      { id: 9, cat: '利益回避', title: '立法院监察委员会席位均分', desc: '明确负责外部监督监察院的立法院监察委员会，其委员席位由执政联盟与在野党团平均分配，防止多数党单方面控制监督工具。' }
+    ];
+
+    // ===== TAB SWITCHING =====
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        tabBtns.forEach(b => b.setAttribute('aria-selected', b === btn ? 'true' : 'false'));
+        tabPanels.forEach(p => p.classList.toggle('hidden', p.id !== `tab-${target}`));
+      });
+    });
+
+    // Disclaimer toggle
+    const disclaimerBox = document.getElementById('disclaimer-box');
+    document.getElementById('btn-disclaimer').addEventListener('click', () => {
+      disclaimerBox.classList.toggle('hidden');
+    });
+    document.getElementById('close-disclaimer').addEventListener('click', () => {
+      disclaimerBox.classList.add('hidden');
+    });
+
+    // ===== TAB 1: POLE INSPECTOR =====
+    function renderPole(key) {
+      const p = POLES[key];
+      document.querySelectorAll('.pole-node').forEach(node => {
+        const isActive = node.dataset.pole === key;
+        node.style.borderColor = isActive ? p.color : 'var(--border)';
+        node.style.boxShadow = isActive ? '0 0 0 1px ' + p.color : 'none';
+      });
+      const el = document.getElementById('pole-inspector');
+      el.innerHTML = `
+        <div class="flex items-start justify-between gap-2 pb-3 border-b border-[var(--card-border)]">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${p.color}"></span>
+              <h3 class="text-sm sm:text-base font-bold">${p.name}</h3>
+            </div>
+            <div class="text-xs text-[var(--muted-foreground)] mt-0.5">${p.badge}</div>
+          </div>
+        </div>
+        <div class="space-y-3 text-xs">
+          <div>
+            <div class="font-semibold text-[var(--foreground)] mb-1">合法性来源</div>
+            <p class="text-[var(--muted-foreground)] leading-relaxed">${p.legitimacy}</p>
+          </div>
+          <div>
+            <div class="font-semibold text-[var(--foreground)] mb-1">核心职能</div>
+            <p class="text-[var(--muted-foreground)] leading-relaxed">${p.coreFn}</p>
+          </div>
+          <div>
+            <div class="font-semibold text-[var(--foreground)] mb-1">极内制衡</div>
+            <ul class="space-y-1 text-[var(--muted-foreground)] list-disc pl-4">
+              ${p.internalChecks.map(i => `<li>${i}</li>`).join('')}
+            </ul>
+          </div>
+          <div>
+            <div class="font-semibold text-[var(--foreground)] mb-1">跨极制衡</div>
+            <ul class="space-y-1 text-[var(--muted-foreground)] list-disc pl-4">
+              ${p.crossChecks.map(i => `<li>${i}</li>`).join('')}
+            </ul>
+          </div>
+          <div class="rounded-lg bg-[var(--background)] border border-[var(--error)]/30 p-2.5">
+            <span class="font-semibold text-[var(--error)]">明确权限禁区：</span>
+            <span class="text-[var(--muted-foreground)]">${p.forbidden}</span>
+          </div>
+        </div>
+      `;
+    }
+    document.querySelectorAll('.pole-node').forEach(node => {
+      node.addEventListener('click', () => renderPole(node.dataset.pole));
+    });
+    renderPole('executive');
+
+    // ===== TAB 1: ORGAN EXPLORER =====
+    let activeOrgan = 'exec';
+    function renderOrgans() {
+      const pills = document.getElementById('organ-pills');
+      pills.innerHTML = ORGANS.map(o => `
+        <button type="button" data-org="${o.id}" class="text-xs px-3 py-1.5 rounded-lg border transition-colors cursor-pointer ${
+          o.id === activeOrgan
+            ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]'
+            : 'bg-[var(--background)] text-[var(--muted-foreground)] border-[var(--border)] hover:text-[var(--foreground)]'
+        }">${o.name}</button>
+      `).join('');
+      pills.querySelectorAll('button').forEach(b => {
+        b.addEventListener('click', () => {
+          activeOrgan = b.dataset.org;
+          renderOrgans();
+        });
+      });
+
+      const org = ORGANS.find(o => o.id === activeOrgan);
+      document.getElementById('organ-detail').innerHTML = `
+        <div class="md:col-span-5 rounded-xl bg-[var(--background)] border border-[var(--border)] p-3.5 space-y-2 text-xs">
+          <div class="text-sm font-bold text-[var(--foreground)]">${org.name} · ${org.head}</div>
+          <div class="text-[var(--primary)] font-medium">${org.meta}</div>
+          <p class="text-[var(--muted-foreground)] leading-relaxed">${org.summary}</p>
+        </div>
+        <div class="md:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+          ${org.units.map((u, idx) => `
+            <div class="rounded-lg bg-[var(--background)] border border-[var(--border)] px-3 py-2 flex items-start gap-2">
+              <span class="font-mono text-[var(--muted-foreground)] shrink-0">${String(idx + 1).padStart(2, '0')}</span>
+              <span class="text-[var(--foreground)]">${u}</span>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+    renderOrgans();
+
+    // ===== TAB 2: AXIOMS & COROLLARIES =====
+    let selectedAxiom = null;
+    function renderAxioms() {
+      const aGrid = document.getElementById('axioms-grid');
+      aGrid.innerHTML = AXIOMS.map(a => {
+        const active = selectedAxiom === a.id;
+        return `
+          <button type="button" data-ax="${a.id}" class="text-left rounded-xl p-3.5 border transition-colors cursor-pointer ${
+            active
+              ? 'bg-[var(--primary)]/10 border-[var(--primary)]'
+              : 'bg-[var(--background)] border-[var(--border)] hover:border-[var(--primary)]/50'
+          }">
+            <div class="font-semibold text-sm text-[var(--foreground)]">${a.title}</div>
+            <p class="mt-1.5 text-xs text-[var(--muted-foreground)] leading-relaxed">${a.desc}</p>
+            <div class="mt-2 pt-2 border-t border-[var(--card-border)] text-xs text-[var(--primary)]">
+              制度映射：${a.mechanisms}
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      aGrid.querySelectorAll('button').forEach(b => {
+        b.addEventListener('click', () => {
+          selectedAxiom = selectedAxiom === b.dataset.ax ? null : b.dataset.ax;
+          renderAxioms();
+        });
+      });
+
+      const allowed = selectedAxiom ? AXIOMS.find(x => x.id === selectedAxiom).corollaries : null;
+      const cGrid = document.getElementById('corollaries-grid');
+      cGrid.innerHTML = COROLLARIES.map(c => {
+        const hi = !allowed || allowed.includes(c.id);
+        return `
+          <div class="rounded-xl p-3 border transition-opacity ${
+            hi
+              ? 'bg-[var(--background)] border-[var(--border)] opacity-100'
+              : 'bg-[var(--background)] border-[var(--border)] opacity-35'
+          } ${allowed && hi ? 'border-[var(--primary)]/60' : ''}">
+            <div class="flex items-center justify-between text-xs mb-1">
+              <span class="font-mono font-semibold text-[var(--primary)]">${c.code}</span>
+            </div>
+            <div class="font-semibold text-xs text-[var(--foreground)]">${c.title}</div>
+            <p class="mt-1 text-xs text-[var(--muted-foreground)] leading-relaxed">${c.text}</p>
+          </div>
+        `;
+      }).join('');
+    }
+    document.getElementById('reset-axiom').addEventListener('click', () => {
+      selectedAxiom = null;
+      renderAxioms();
+    });
+    renderAxioms();
+
+    // ===== TAB 3: OFFICIALS & TIMELINE =====
+    document.getElementById('official-cards').innerHTML = OFFICIALS.map(o => `
+      <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] p-4 flex flex-col justify-between space-y-3 text-xs">
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-semibold px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--border)]" style="color:${o.color}">${o.tier}</span>
+            <span class="font-bold text-sm text-[var(--foreground)]">${o.name}</span>
+          </div>
+          <div>
+            <div class="text-[var(--muted-foreground)]">适用范围</div>
+            <div class="text-[var(--foreground)] mt-0.5">${o.scope}</div>
+          </div>
+          <div>
+            <div class="text-[var(--muted-foreground)]">入职门槛</div>
+            <div class="text-[var(--foreground)] mt-0.5">${o.threshold}</div>
+          </div>
+          <div>
+            <div class="text-[var(--muted-foreground)]">任期与限制</div>
+            <div class="text-[var(--foreground)] mt-0.5 font-medium">${o.term}</div>
+          </div>
+          <div>
+            <div class="text-[var(--muted-foreground)]">政治中立</div>
+            <div class="text-[var(--foreground)] mt-0.5">${o.neutrality}</div>
+          </div>
+        </div>
+        <div class="pt-2 border-t border-[var(--card-border)] text-[var(--muted-foreground)]">${o.note}</div>
+      </div>
+    `).join('');
+
+    const termSlider = document.getElementById('term-slider');
+    function renderTimeline() {
+      const term = Number(termSlider.value);
+      const startY = (term - 1) * 4 + 1;
+      const endY = term * 4;
+      const years = Array.from({ length: 18 }, (_, i) => i + 1);
+
+      const tracks = [
+        { label: '立法院 / 行政院 (4年)', color: 'var(--chart-1)', events: [1, 5, 9, 13, 17], tag: '改选' },
+        { label: '总统 (6年不连任)', color: 'var(--chart-4)', events: [1, 7, 13], tag: '联席选' },
+        { label: '监察院总监 (9年·Y3满)', color: 'var(--chart-3)', events: [3, 12], tag: '换届' },
+        { label: '司法院总裁 (9年·Y6满)', color: 'var(--chart-5)', events: [6, 15], tag: '换届' },
+        { label: '大法官 (每3年换4/12位)', color: 'var(--chart-2)', events: [3, 6, 9, 12, 15, 18], tag: '换4位' }
+      ];
+
+      let html = `
+        <div class="grid gap-1 items-center text-xs" style="grid-template-columns: 168px repeat(18, minmax(26px, 1fr));">
+          <div class="font-medium text-[var(--muted-foreground)]">机构 / 系统年份</div>
+          ${years.map(y => {
+            const inTerm = y >= startY && y <= endY;
+            return `<div class="text-center font-mono py-1 rounded ${inTerm ? 'bg-[var(--primary)]/15 text-[var(--primary)] font-bold' : 'text-[var(--muted-foreground)]'}">Y${y}</div>`;
+          }).join('')}
+        </div>
+      `;
+
+      let supEventsInTerm = [];
+      tracks.forEach((tr, tIdx) => {
+        html += `<div class="grid gap-1 items-center text-xs" style="grid-template-columns: 168px repeat(18, minmax(26px, 1fr));">
+          <div class="text-[var(--foreground)] font-medium truncate pr-2">${tr.label}</div>
+          ${years.map(y => {
+            const inTerm = y >= startY && y <= endY;
+            const hasEv = tr.events.includes(y);
+            if (hasEv && inTerm && tIdx >= 2) {
+              supEventsInTerm.push(`第 ${y} 年：${tr.label.split(' ')[0]}（${tr.tag}）`);
+            }
+            return `
+              <div class="h-7 rounded flex items-center justify-center border ${
+                inTerm ? 'bg-[var(--primary)]/5 border-[var(--primary)]/30' : 'bg-[var(--background)] border-[var(--card-border)]'
+              }">
+                ${hasEv ? `<span title="第${y}年 ${tr.tag}" class="w-3 h-3 rounded-full inline-block" style="background:${tr.color}"></span>` : ''}
+              </div>
+            `;
+          }).join('')}
+        </div>`;
+      });
+
+      document.getElementById('timeline-chart').innerHTML = html;
+
+      // Count distinct supervision refresh years inside this 4-year term
+      const refreshYears = new Set();
+      [3, 6, 9, 12, 15, 18].forEach(y => { if (y >= startY && y <= endY) refreshYears.add(y); });
+
+      document.getElementById('timeline-analysis').innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="font-semibold text-[var(--foreground)]">第 ${term} 届立法院（第 ${startY}–${endY} 年）监督极更新审计</span>
+          <span class="font-mono text-[var(--primary)] font-semibold">本界面临 ${refreshYears.size} 个监督极更新节点</span>
+        </div>
+        <p class="text-[var(--muted-foreground)] leading-relaxed">
+          本任期内涉及的监督极人事节点：${supEventsInTerm.length ? supEventsInTerm.join('；') : '无'}。
+          由于单届立法院（4年）最多只跨越 <strong class="text-[var(--foreground)]">2 个</strong> 监督极 3 年周期节点，且每位长官与大法官均须单独经 <strong class="text-[var(--foreground)]">三方提名 + 3/5 超多数确认</strong>，任何单一政治力量都无法在单届任期内系统性重塑监督极。
+        </p>
+      `;
+    }
+    termSlider.addEventListener('change', renderTimeline);
+    renderTimeline();
+
+    // ===== TAB 4: SYSTEM STATES =====
+    let activeState = 'protection';
+    function renderStates() {
+      const pills = document.getElementById('state-pills');
+      pills.innerHTML = SYSTEM_STATES.map(s => `
+        <button type="button" data-st="${s.id}" class="text-xs px-3 py-1.5 rounded-lg border transition-colors cursor-pointer flex items-center gap-1.5 ${
+          s.id === activeState
+            ? 'bg-[var(--background)] text-[var(--foreground)] font-semibold'
+            : 'bg-[var(--card)] text-[var(--muted-foreground)] border-[var(--border)] hover:text-[var(--foreground)]'
+        }" style="${s.id === activeState ? 'border-color:' + s.color : ''}">
+          <span class="w-2 h-2 rounded-full" style="background:${s.color}"></span>
+          <span>${s.name}</span>
+        </button>
+      `).join('');
+
+      pills.querySelectorAll('button').forEach(b => {
+        b.addEventListener('click', () => {
+          activeState = b.dataset.st;
+          renderStates();
+        });
+      });
+
+      const s = SYSTEM_STATES.find(x => x.id === activeState);
+      document.getElementById('state-detail').innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--card-border)]">
+          <div class="flex items-center gap-2">
+            <span class="w-3 h-3 rounded-full" style="background:${s.color}"></span>
+            <h3 class="text-base font-bold">${s.name}</h3>
+          </div>
+          <span class="text-xs px-2.5 py-0.5 rounded-full bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)]">${s.tag}</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+          <div class="rounded-lg bg-[var(--card)] border border-[var(--border)] p-3 space-y-1">
+            <div class="font-semibold text-[var(--foreground)]">触发条件</div>
+            <p class="text-[var(--muted-foreground)] leading-relaxed">${s.trigger}</p>
+          </div>
+          <div class="rounded-lg bg-[var(--card)] border border-[var(--border)] p-3 space-y-1">
+            <div class="font-semibold text-[var(--foreground)]">启动与裁决链条</div>
+            <p class="text-[var(--muted-foreground)] leading-relaxed">${s.chain}</p>
+          </div>
+          <div class="rounded-lg bg-[var(--card)] border border-[var(--border)] p-3 space-y-1">
+            <div class="font-semibold text-[var(--foreground)]">期限与续期规则</div>
+            <p class="text-[var(--muted-foreground)] leading-relaxed">${s.duration}</p>
+          </div>
+          <div class="rounded-lg bg-[var(--card)] border border-[var(--border)] p-3 space-y-1">
+            <div class="font-semibold text-[var(--foreground)]">权力边界与退出机制</div>
+            <p class="text-[var(--muted-foreground)] leading-relaxed">${s.effect} <br/><strong class="text-[var(--foreground)]">退出：</strong>${s.exit}</p>
+          </div>
+        </div>
+      `;
+    }
+    renderStates();
+
+    // ===== TAB 5: VOTE SIMULATOR =====
+    const voteA = document.getElementById('vote-a');
+    const voteB = document.getElementById('vote-b');
+    const voteC = document.getElementById('vote-c');
+    const chkSuper = document.getElementById('chk-supercoalition');
+
+    function updateVoteSim() {
+      const a = Number(voteA.value);
+      const b = Number(voteB.value);
+      const c = Number(voteC.value);
+      document.getElementById('val-a').textContent = `${a}%`;
+      document.getElementById('val-b').textContent = `${b}%`;
+      document.getElementById('val-c').textContent = `${c}%`;
+
+      const candidates = [
+        { name: '候选人 A（执政联盟）', score: a },
+        { name: chkSuper.checked ? '候选人 B（离任长官团·增补席）' : '候选人 B（在野联盟）', score: b },
+        { name: '候选人 C（离任长官团）', score: c }
+      ].sort((x, y) => y.score - x.score);
+
+      const resEl = document.getElementById('vote-result');
+      const superNote = chkSuper.checked
+        ? `<div class="text-[var(--warning)]">已触发大联合缺省规则：执政联盟席位 &gt; 3/4，离任长官团提名名额自动增至 2 位。</div>`
+        : '';
+
+      if (candidates[0].score >= 60) {
+        resEl.innerHTML = `
+          <div class="font-semibold text-[var(--success)]">第一轮直接通过确认（≥ 60%）</div>
+          ${superNote}
+          <p class="text-[var(--muted-foreground)] leading-relaxed">
+            <strong class="text-[var(--foreground)]">${candidates[0].name}</strong> 获得 ${candidates[0].score}% 同意票，跨过全体议员五分之三超多数门槛，由总统形式性任命，完成财产申报与政治中立宣誓后就职。
+          </p>
+        `;
+      } else {
+        const eliminated = candidates[2];
+        const finalists = [candidates[0], candidates[1]];
+        resEl.innerHTML = `
+          <div class="font-semibold text-[var(--warning)]">第一轮无人达 60% → 自动触发第二轮决选</div>
+          ${superNote}
+          <p class="text-[var(--muted-foreground)] leading-relaxed">
+            淘汰得票最低的 <strong class="text-[var(--foreground)]">${eliminated.name}（${eliminated.score}%）</strong>；剩余 <strong>${finalists[0].name}</strong> 与 <strong>${finalists[1].name}</strong> 进入第二轮，门槛仍为 <strong>60%（3/5）</strong>。
+          </p>
+          <div class="pt-2 border-t border-[var(--card-border)] text-[var(--muted-foreground)]">
+            <strong class="text-[var(--foreground)]">防僵局泄压：</strong>若两轮仍无人达标，本次提名流产，30日内重新提名（原三人不得重提），流产期间副职代理；重提最多 2 次，第三次提名确认门槛降为 <strong>&gt;50%（过半）</strong>。
+          </div>
+        `;
+      }
+    }
+    [voteA, voteB, voteC, chkSuper].forEach(el => el.addEventListener('input', updateVoteSim));
+    updateVoteSim();
+
+    // ===== TAB 5: CORE PROCEDURES STEPPER & TABLE =====
+    let activeProc = 'impeachment';
+    function renderProcedures() {
+      const pills = document.getElementById('proc-pills');
+      pills.innerHTML = Object.entries(PROCEDURES_FLOW).map(([k, v]) => `
+        <button type="button" data-pr="${k}" class="text-xs px-3 py-1.5 rounded-lg border transition-colors cursor-pointer ${
+          k === activeProc
+            ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]'
+            : 'bg-[var(--background)] text-[var(--muted-foreground)] border-[var(--border)] hover:text-[var(--foreground)]'
+        }">${v.name}</button>
+      `).join('');
+      pills.querySelectorAll('button').forEach(b => {
+        b.addEventListener('click', () => {
+          activeProc = b.dataset.pr;
+          renderProcedures();
+        });
+      });
+
+      const steps = PROCEDURES_FLOW[activeProc].steps;
+      document.getElementById('proc-steps').innerHTML = steps.map(st => `
+        <div class="rounded-xl bg-[var(--background)] border border-[var(--border)] p-3.5 space-y-1.5 text-xs">
+          <div class="font-semibold text-[var(--foreground)]">${st.title}</div>
+          <div class="text-[var(--primary)] font-medium">${st.org}</div>
+          <p class="text-[var(--muted-foreground)] leading-relaxed">${st.desc}</p>
+        </div>
+      `).join('');
+    }
+    renderProcedures();
+
+    const procSearch = document.getElementById('proc-search');
+    function renderProcTable() {
+      const q = procSearch.value.trim().toLowerCase();
+      const rows = PROC_TABLE.filter(r => !q || r.some(cell => cell.toLowerCase().includes(q)));
+      document.getElementById('proc-table-body').innerHTML = rows.length
+        ? rows.map(r => `
+            <tr class="hover:bg-[var(--background)]/60">
+              <td class="py-2 pr-3 font-medium text-[var(--foreground)]">${r[0]}</td>
+              <td class="py-2 pr-3 text-[var(--muted-foreground)]">${r[1]}</td>
+              <td class="py-2 pr-3 text-[var(--muted-foreground)]">${r[2]}</td>
+              <td class="py-2 text-[var(--foreground)]">${r[3]}</td>
+            </tr>
+          `).join('')
+        : `<tr><td colspan="4" class="py-4 text-center text-[var(--muted-foreground)]">未找到匹配的程序项</td></tr>`;
+    }
+    procSearch.addEventListener('input', renderProcTable);
+    renderProcTable();
+
+    // ===== TAB 6: REVISIONS =====
+    let revFilter = '全部';
+    const revCats = ['全部', '防收编与防僵局', '利益回避', '权利与救济', '程序严密性'];
+    function renderRevisions() {
+      const fEl = document.getElementById('rev-filters');
+      fEl.innerHTML = revCats.map(c => `
+        <button type="button" data-cat="${c}" class="px-2.5 py-1 rounded-lg border transition-colors cursor-pointer ${
+          c === revFilter
+            ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]'
+            : 'bg-[var(--background)] text-[var(--muted-foreground)] border-[var(--border)] hover:text-[var(--foreground)]'
+        }">${c}</button>
+      `).join('');
+      fEl.querySelectorAll('button').forEach(b => {
+        b.addEventListener('click', () => {
+          revFilter = b.dataset.cat;
+          renderRevisions();
+        });
+      });
+
+      const list = revFilter === '全部' ? REVISIONS : REVISIONS.filter(r => r.cat === revFilter);
+      document.getElementById('rev-list').innerHTML = list.map(r => `
+        <div class="rounded-xl bg-[var(--background)] border border-[var(--border)] p-3.5 space-y-1.5 text-xs">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-mono font-semibold text-[var(--primary)]">#${String(r.id).padStart(2, '0')}</span>
+            <span class="px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)]">${r.cat}</span>
+          </div>
+          <div class="font-semibold text-sm text-[var(--foreground)]">${r.title}</div>
+          <p class="text-[var(--muted-foreground)] leading-relaxed">${r.desc}</p>
+        </div>
+      `).join('');
+    }
+    renderRevisions();
+
+    // ===== STANDALONE THEME TOGGLE =====
+    const btnTheme = document.getElementById('btn-theme');
+    const savedTheme = localStorage.getItem('eg-theme');
+    if (savedTheme === 'light') {
+      document.documentElement.classList.add('light');
+      btnTheme.textContent = '深色模式';
+    }
+    btnTheme.addEventListener('click', () => {
+      const isLight = document.documentElement.classList.toggle('light');
+      localStorage.setItem('eg-theme', isLight ? 'light' : 'dark');
+      btnTheme.textContent = isLight ? '深色模式' : '浅色模式';
+    });
+  </script>
+</body>
+</html>
