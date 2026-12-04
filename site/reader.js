@@ -52,7 +52,7 @@ async function start() {
       lock();
       return;
     }
-    feedback.textContent = '正在解密。';
+    feedback.textContent = '加载中';
     const opened = await loadArchive(session.rawKey, 'project-eps', baseUrl);
     if (opened.status !== 'ready') {
       feedback.textContent = opened.status === 'missing-key'
