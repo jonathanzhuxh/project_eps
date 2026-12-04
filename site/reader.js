@@ -9,7 +9,6 @@ const view = document.getElementById('project-view');
 const feedback = document.getElementById('project-state');
 const lockBtn = document.getElementById('lock-btn');
 let expiryTimer;
-let authorized = false;
 
 async function verify(key) {
   const local = readLocalVault();
@@ -20,7 +19,6 @@ async function verify(key) {
 
 function conceal() {
   clearTimeout(expiryTimer);
-  authorized = false;
   lockBtn.hidden = true;
   view.replaceChildren();
 }
@@ -74,7 +72,6 @@ async function start() {
     lock();
     return;
   }
-  authorized = true;
   lockBtn.hidden = false;
   feedback.textContent = '';
   mountHtml(html);
