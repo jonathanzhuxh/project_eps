@@ -94,4 +94,8 @@ async function start() {
   expiryTimer = setTimeout(lock, Math.max(0, session.expires - Date.now()));
 }
 
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register(new URL('sw.js', baseUrl).href, { scope: baseUrl.href }).catch(() => {});
+}
+
 start();
