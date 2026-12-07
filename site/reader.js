@@ -75,7 +75,7 @@ async function start() {
     if (opened.status !== 'ready') {
       fail(opened.status === 'missing-key'
         ? '尚未配置加密密钥（请在私人领域「Profile」中生成并上传 eps-key.json）。'
-        : '加密内容尚未发布（请在 backup_obsidian 中运行 Sync Project EPS 工作流）。');
+        : '加密内容尚未发布（请在 meta_obsidian 中运行 Sync Project EPS 工作流）。');
       return;
     }
     html = opened.text;
