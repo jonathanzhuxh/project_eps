@@ -34,3 +34,12 @@ body {
 @media (max-width: 620px) {
   #project-state, .noscript-note { margin: 1rem; }
 }
+
+/* Phase C: A11y & Reduced Motion */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent, #0f766e);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
